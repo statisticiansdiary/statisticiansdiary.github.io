@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Statistician's Diary · İstatistik Notları & Araştırma Günlüğü</title>
+    <title>Statistician's Diary — İstatistik Notları & Araştırma Günlüğü</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Lora (Serif), Inter (Sans-serif), JetBrains Mono (Monospace) -->
+    <!-- Google Fonts: Spectral (Editorial Serif), Source Sans 3 (Body), IBM Plex Mono (Metadata/Ledger) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 
     <!-- KaTeX for textbook-quality math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -29,26 +29,21 @@
     <!-- Tailwind Custom Configuration -->
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        serif: ['Lora', 'Georgia', 'serif'],
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
+                        serif: ['Spectral', 'Georgia', 'serif'],
+                        sans: ['Source Sans 3', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
                     },
                     colors: {
-                        accent: {
-                            DEFAULT: '#1e3a5f',
-                            light: '#2c5282',
-                            dark: '#90b4e8',
-                            muted: '#eef2f7',
-                        },
-                        paper: {
-                            light: '#fafaf9',
-                            card: '#ffffff',
-                            dark: '#0f141c',
-                            darkCard: '#161d29',
+                        terminal: {
+                            bg: '#0B0D10',
+                            surface: '#12161C',
+                            border: '#1E242E',
+                            text: '#E6E8EC',
+                            muted: '#7A8290',
+                            brass: '#C8A96A',
                         }
                     }
                 }
@@ -57,182 +52,296 @@
     </script>
 
     <style>
-        /* Custom subtle styling for editorial polish */
+        :root {
+            --bg: #0B0D10;
+            --surface: #12161C;
+            --border: #1E242E;
+            --text: #E6E8EC;
+            --muted: #7A8290;
+            --brass: #C8A96A;
+        }
+
+        * {
+            border-radius: 0px !important;
+            box-shadow: none !important;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            transition: background-color 0.25s ease, color 0.25s ease;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-variant-numeric: tabular-nums;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
-        .font-serif-editorial {
-            font-family: 'Lora', Georgia, serif;
+
+        h1, h2, h3, .font-editorial {
+            font-family: 'Spectral', Georgia, serif;
+            letter-spacing: -0.02em;
         }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
         .view-section {
             display: none;
-            animation: fadeIn 0.28s ease-out;
         }
         .view-section.active {
             display: block;
+            animation: terminalReveal 0.18s ease-out;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes terminalReveal {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
-        /* Subtle KaTeX adjustments */
+
+        /* Ledger row hover */
+        .ledger-row {
+            transition: background-color 0.12s ease;
+        }
+        .ledger-row:hover {
+            background-color: var(--surface);
+        }
+
+        /* KaTeX dark mode polish */
+        .katex {
+            color: var(--text);
+        }
         .katex-display {
             overflow-x: auto;
             overflow-y: hidden;
-            padding: 0.75rem 0;
+            padding: 1rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin: 1.25rem 0;
         }
-        /* Custom scrollbar */
+
+        /* Minimalist scrollbar */
         ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
         }
         ::-webkit-scrollbar-track {
-            background: transparent;
+            background: var(--bg);
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(100, 116, 139, 0.25);
-            border-radius: 9999px;
+            background: var(--border);
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(100, 116, 139, 0.45);
+            background: var(--muted);
         }
     </style>
 </head>
-<body class="bg-paper-light text-slate-800 dark:bg-paper-dark dark:text-slate-200 min-h-screen flex flex-col antialiased selection:bg-accent/15 dark:selection:bg-accent-dark/25">
+<body class="bg-terminal-bg text-terminal-text min-h-screen flex flex-col selection:bg-terminal-brass/25 selection:text-terminal-text">
 
-    <!-- HEADER / NAVIGATION -->
-    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-paper-light/85 dark:bg-paper-dark/85 border-b border-slate-200/80 dark:border-slate-800/80">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
+    <!-- TOP MASTHEAD / NAVIGATION -->
+    <header class="sticky top-0 z-40 w-full bg-terminal-bg/95 backdrop-blur-sm border-b border-terminal-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="flex items-center justify-between h-16">
                 <!-- Brand -->
-                <button onclick="switchTab('home')" class="text-left group focus:outline-none">
-                    <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
-                        <span class="font-serif-editorial text-lg sm:text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
-                            Statistician's Diary
-                        </span>
-                        <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            İstatistik Notları & Araştırma Günlüğü
-                        </span>
-                    </div>
+                <button onclick="switchTab('home')" class="text-left group focus:outline-none flex items-baseline gap-3">
+                    <span class="font-editorial text-lg font-normal text-terminal-text group-hover:text-terminal-brass transition-colors">
+                        Statistician's Diary
+                    </span>
+                    <span class="hidden sm:inline font-mono text-[10px] tracking-[0.14em] uppercase text-terminal-muted border-l border-terminal-border pl-3">
+                        EST. 2026
+                    </span>
                 </button>
 
-                <!-- Desktop Navigation & Theme Toggle -->
-                <div class="flex items-center gap-2 sm:gap-6">
-                    <nav class="hidden md:flex items-center gap-5 text-sm font-medium">
-                        <button onclick="switchTab('home')" data-nav="home" class="nav-link text-accent dark:text-accent-dark transition-colors py-1 border-b-2 border-accent dark:border-accent-dark">Ana Sayfa</button>
-                        <button onclick="switchTab('cases')" data-nav="cases" class="nav-link text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors py-1 border-b-2 border-transparent">Vaka Çalışmaları</button>
-                        <button onclick="switchTab('notes')" data-nav="notes" class="nav-link text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors py-1 border-b-2 border-transparent">Öğrenme Günlüğü</button>
-                        <button onclick="switchTab('sims')" data-nav="sims" class="nav-link text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors py-1 border-b-2 border-transparent">Simülasyonlar</button>
-                        <button onclick="switchTab('about')" data-nav="about" class="nav-link text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors py-1 border-b-2 border-transparent">Hakkında</button>
-                    </nav>
-
-                    <!-- Dark Mode Toggle -->
-                    <button id="theme-toggle" aria-label="Tema Değiştir" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none">
-                        <!-- Sun icon (shown in dark mode) -->
-                        <svg id="sun-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                        </svg>
-                        <!-- Moon icon (shown in light mode) -->
-                        <svg id="moon-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-                        </svg>
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center h-full font-mono text-[11px] tracking-[0.08em] uppercase">
+                    <button onclick="switchTab('home')" data-nav="home" class="nav-link h-full px-3.5 flex items-center border-b border-terminal-brass text-terminal-brass transition-colors">
+                        01 Ana Sayfa
                     </button>
-
-                    <!-- Mobile Menu Toggle -->
-                    <button id="mobile-menu-btn" aria-label="Menü" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
+                    <button onclick="switchTab('cases')" data-nav="cases" class="nav-link h-full px-3.5 flex items-center border-b border-transparent text-terminal-muted hover:text-terminal-text transition-colors">
+                        02 Vakalar
                     </button>
-                </div>
+                    <button onclick="switchTab('notes')" data-nav="notes" class="nav-link h-full px-3.5 flex items-center border-b border-transparent text-terminal-muted hover:text-terminal-text transition-colors">
+                        03 Günlük
+                    </button>
+                    <button onclick="switchTab('sims')" data-nav="sims" class="nav-link h-full px-3.5 flex items-center border-b border-transparent text-terminal-muted hover:text-terminal-text transition-colors">
+                        04 Simülasyon
+                    </button>
+                    <button onclick="switchTab('about')" data-nav="about" class="nav-link h-full pl-3.5 pr-0 flex items-center border-b border-transparent text-terminal-muted hover:text-terminal-text transition-colors">
+                        05 Hakkında
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Menü" class="md:hidden px-2.5 py-1.5 border border-terminal-border font-mono text-[11px] uppercase tracking-wider text-terminal-muted hover:text-terminal-text hover:border-terminal-muted transition-colors">
+                    MENÜ
+                </button>
             </div>
 
             <!-- Mobile Dropdown Nav -->
-            <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200/70 dark:border-slate-800/70">
-                <div class="flex flex-col space-y-1 text-sm font-medium">
-                    <button onclick="switchTab('home')" data-nav-mobile="home" class="mobile-nav-link text-left px-3 py-2 rounded-md text-accent dark:text-accent-dark bg-accent/5 dark:bg-accent-dark/10">Ana Sayfa</button>
-                    <button onclick="switchTab('cases')" data-nav-mobile="cases" class="mobile-nav-link text-left px-3 py-2 rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Vaka Çalışmaları</button>
-                    <button onclick="switchTab('notes')" data-nav-mobile="notes" class="mobile-nav-link text-left px-3 py-2 rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Öğrenme Günlüğü</button>
-                    <button onclick="switchTab('sims')" data-nav-mobile="sims" class="mobile-nav-link text-left px-3 py-2 rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Simülasyonlar</button>
-                    <button onclick="switchTab('about')" data-nav-mobile="about" class="mobile-nav-link text-left px-3 py-2 rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Hakkında</button>
+            <div id="mobile-menu" class="hidden md:hidden border-t border-terminal-border py-2">
+                <div class="flex flex-col font-mono text-xs uppercase tracking-wider divide-y divide-terminal-border">
+                    <button onclick="switchTab('home')" data-nav-mobile="home" class="mobile-nav-link text-left py-3 text-terminal-brass">01 — Ana Sayfa</button>
+                    <button onclick="switchTab('cases')" data-nav-mobile="cases" class="mobile-nav-link text-left py-3 text-terminal-muted hover:text-terminal-text">02 — Vaka Çalışmaları</button>
+                    <button onclick="switchTab('notes')" data-nav-mobile="notes" class="mobile-nav-link text-left py-3 text-terminal-muted hover:text-terminal-text">03 — Öğrenme Günlüğü</button>
+                    <button onclick="switchTab('sims')" data-nav-mobile="sims" class="mobile-nav-link text-left py-3 text-terminal-muted hover:text-terminal-text">04 — Simülasyonlar</button>
+                    <button onclick="switchTab('about')" data-nav-mobile="about" class="mobile-nav-link text-left py-3 text-terminal-muted hover:text-terminal-text">05 — Hakkında</button>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- MAIN CONTENT CONTAINER -->
-    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <main class="flex-grow max-w-5xl w-full mx-auto px-5 sm:px-8 py-12 sm:py-16">
 
         <!-- =========================================================
              VIEW 1: ANA SAYFA (HOME)
         ========================================================== -->
-        <section id="view-home" class="view-section active space-y-14 sm:space-y-20">
-            <!-- Hero -->
-            <div class="max-w-3xl space-y-6">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200/60 dark:bg-slate-800/80 border border-slate-300/60 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300">
-                    <span class="w-1.5 h-1.5 rounded-full bg-accent dark:bg-accent-dark"></span>
-                    Statistician's Diary · Dijital Bahçe
+        <section id="view-home" class="view-section active space-y-16">
+
+            <!-- Left-Aligned Editorial Header -->
+            <div class="border-b border-terminal-border pb-12 space-y-8">
+                <!-- Issue / Location / Desk Metadata -->
+                <div class="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.12em] uppercase">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span class="text-terminal-brass">ISSUE 01</span>
+                        <span class="text-terminal-border">/</span>
+                        <span class="text-terminal-muted">ANKARA</span>
+                        <span class="text-terminal-border">/</span>
+                        <span class="text-terminal-muted">STATISTICS &amp; MARKETS</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-terminal-muted">
+                        <span class="inline-block w-1.5 h-1.5 bg-terminal-brass"></span>
+                        <span>ARCHIVE ACTIVE</span>
+                    </div>
                 </div>
-                <h1 class="font-serif-editorial text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.2] text-slate-900 dark:text-slate-100">
-                    İstatistiksel Düşünme ve Araştırma Günlüğü
-                </h1>
-                <p class="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-                    Bu dijital bahçe; olasılık, istatistiksel çıkarım, metodolojik vaka çalışmaları ve veri deneylerini bir araya getiriyor. Burada amaç yalnızca nihai sonuçları değil, <em>varsayımları nasıl sorguladığımızı ve belirsizlikle nasıl düşündüğümüzü</em> belgelemek.
-                </p>
+
+                <!-- Headline & Deck -->
+                <div class="max-w-3xl space-y-5">
+                    <h1 class="font-editorial text-3xl sm:text-5xl lg:text-[50px] font-normal leading-[1.14] text-terminal-text">
+                        İstatistiksel Düşünme ve Araştırma Günlüğü.
+                    </h1>
+                    <p class="text-[15px] sm:text-base leading-relaxed text-terminal-muted max-w-2xl font-normal">
+                        Olasılık, istatistiksel çıkarım, metodolojik vaka çalışmaları ve veri deneyleri üzerine bağımsız bir çalışma defteri. Nihai sonuçlardan çok varsayımları, model riskini ve belirsizlik altında karar alma sürecini belgeler.
+                    </p>
+                </div>
+
+                <!-- Terminal Key Metrics Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-terminal-border pt-6 gap-y-5 font-mono tabular-nums">
+                    <div class="sm:border-r sm:border-terminal-border sm:pr-6">
+                        <div class="text-[10px] uppercase tracking-[0.12em] text-terminal-muted mb-1">TOPLAM KAYIT</div>
+                        <div class="text-lg text-terminal-text">00</div>
+                    </div>
+                    <div class="sm:border-r sm:border-terminal-border sm:px-6">
+                        <div class="text-[10px] uppercase tracking-[0.12em] text-terminal-muted mb-1">VAKA ÇALIŞMASI</div>
+                        <div class="text-lg text-terminal-text">00</div>
+                    </div>
+                    <div class="sm:border-r sm:border-terminal-border sm:px-6">
+                        <div class="text-[10px] uppercase tracking-[0.12em] text-terminal-muted mb-1">SİMÜLASYON</div>
+                        <div class="text-lg text-terminal-text">00</div>
+                    </div>
+                    <div class="sm:pl-6">
+                        <div class="text-[10px] uppercase tracking-[0.12em] text-terminal-muted mb-1">SON GÜNCELLEME</div>
+                        <div class="text-lg text-terminal-brass">2026.12</div>
+                    </div>
+                </div>
             </div>
 
-            <!-- 3 Main Pillars Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div onclick="switchTab('cases')" class="cursor-pointer group p-6 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-slate-200/80 dark:border-slate-800 hover:border-accent/40 dark:hover:border-accent-dark/40 transition-all shadow-sm hover:shadow">
-                    <div class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark mb-3">01 · İnceleme</div>
-                    <h3 class="font-serif-editorial text-xl font-medium text-slate-900 dark:text-slate-100 mb-2 group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
-                        Vaka Çalışmaları
-                    </h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Mevcut iddiaların ve gerçek hayat verilerinin hipotez testi, seçim yanlılığı ve Bayesyen çerçeveyle metodolojik analizi.
-                    </p>
-                </div>
-
-                <div onclick="switchTab('notes')" class="cursor-pointer group p-6 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-slate-200/80 dark:border-slate-800 hover:border-accent/40 dark:hover:border-accent-dark/40 transition-all shadow-sm hover:shadow">
-                    <div class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark mb-3">02 · Kayıt</div>
-                    <h3 class="font-serif-editorial text-xl font-medium text-slate-900 dark:text-slate-100 mb-2 group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
-                        Öğrenme Günlüğü
-                    </h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Temel olasılıktan ileri çıkarım ve regresyona kadar istatistik kavramlarına dair sezgisel açıklamalar ve formüller.
-                    </p>
-                </div>
-
-                <div onclick="switchTab('sims')" class="cursor-pointer group p-6 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-slate-200/80 dark:border-slate-800 hover:border-accent/40 dark:hover:border-accent-dark/40 transition-all shadow-sm hover:shadow">
-                    <div class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark mb-3">03 · Pratik</div>
-                    <h3 class="font-serif-editorial text-xl font-medium text-slate-900 dark:text-slate-100 mb-2 group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
-                        Simülasyonlar
-                    </h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Python ve R ile yazılmış olasılık simülasyonları, veri deneyleri ve etkileşimli istatistik araçları.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Son Notlar ve Çalışmalar -->
-            <div class="space-y-6">
-                <div class="flex items-baseline justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-                    <h2 class="font-serif-editorial text-2xl font-medium text-slate-900 dark:text-slate-100">
-                        Son Notlar ve Çalışmalar
+            <!-- § 01 — WRITINGS (Ledger / Table) -->
+            <div class="space-y-5">
+                <div class="flex items-baseline justify-between">
+                    <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-terminal-brass">
+                        § 01 — WRITINGS
                     </h2>
-                    <button onclick="switchTab('notes')" class="text-xs font-mono text-accent dark:text-accent-dark hover:underline">
-                        Tümünü gör →
+                    <button onclick="switchTab('notes')" class="font-mono text-[11px] uppercase tracking-[0.1em] text-terminal-muted hover:text-terminal-brass transition-colors">
+                        TÜM DEFTER →
                     </button>
                 </div>
 
-                <div class="p-8 sm:p-10 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
-                    <p class="font-serif-editorial text-lg text-slate-700 dark:text-slate-300">
-                        Henüz yayınlanmış bir yazı bulunmuyor.
-                    </p>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">
-                        İlk notlar, vaka çalışmaları ve analizler eklendikçe burada listelenecek.
-                    </p>
+                <div class="border-t border-b border-terminal-border">
+                    <!-- Ledger Header -->
+                    <div class="hidden sm:grid grid-cols-12 gap-4 px-4 py-2.5 bg-terminal-surface border-b border-terminal-border font-mono text-[10px] uppercase tracking-[0.12em] text-terminal-muted">
+                        <div class="col-span-1">NO.</div>
+                        <div class="col-span-3">KATEGORİ</div>
+                        <div class="col-span-6">BAŞLIK</div>
+                        <div class="col-span-2 text-right">TARİH</div>
+                    </div>
+
+                    <!-- Ledger Body (Empty State Row) -->
+                    <div id="home-ledger" class="divide-y divide-terminal-border">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-4 py-6 items-baseline">
+                            <div class="sm:col-span-1 font-mono text-xs text-terminal-muted tabular-nums">00</div>
+                            <div class="sm:col-span-3 font-mono text-[11px] uppercase tracking-wider text-terminal-muted">
+                                <span class="border border-terminal-border px-2 py-0.5 bg-terminal-surface">ARŞİV</span>
+                            </div>
+                            <div class="sm:col-span-6 text-sm text-terminal-muted">
+                                Henüz yayınlanmış bir yazı veya not bulunmuyor. Yeni kayıtlar eklendikçe bu defterde kronolojik olarak sıralanacak.
+                            </div>
+                            <div class="sm:col-span-2 font-mono text-xs text-terminal-muted sm:text-right tabular-nums">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- § 02 — SECTIONS (Hairline-Separated Editorial Index) -->
+            <div class="space-y-5">
+                <div class="flex items-baseline justify-between">
+                    <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-terminal-brass">
+                        § 02 — DIRECTORY
+                    </h2>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-terminal-muted">3 BÖLÜM</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 border-t border-b border-terminal-border divide-y md:divide-y-0 md:divide-x divide-terminal-border">
+                    <button onclick="switchTab('cases')" class="group text-left p-6 sm:p-7 hover:bg-terminal-surface transition-colors flex flex-col justify-between space-y-6 focus:outline-none">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.1em]">
+                                <span class="text-terminal-brass">01</span>
+                                <span class="text-terminal-muted group-hover:text-terminal-brass transition-colors">→</span>
+                            </div>
+                            <h3 class="font-editorial text-2xl font-normal text-terminal-text group-hover:text-terminal-brass transition-colors">
+                                Vaka Çalışmaları
+                            </h3>
+                            <p class="text-sm text-terminal-muted leading-relaxed">
+                                Gerçek hayat verilerinin hipotez testi, seçim yanlılığı ve Bayesyen çerçeveyle metodolojik incelemesi.
+                            </p>
+                        </div>
+                        <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-terminal-muted pt-4 border-t border-terminal-border">
+                            00 KAYIT
+                        </div>
+                    </button>
+
+                    <button onclick="switchTab('notes')" class="group text-left p-6 sm:p-7 hover:bg-terminal-surface transition-colors flex flex-col justify-between space-y-6 focus:outline-none">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.1em]">
+                                <span class="text-terminal-brass">02</span>
+                                <span class="text-terminal-muted group-hover:text-terminal-brass transition-colors">→</span>
+                            </div>
+                            <h3 class="font-editorial text-2xl font-normal text-terminal-text group-hover:text-terminal-brass transition-colors">
+                                Öğrenme Günlüğü
+                            </h3>
+                            <p class="text-sm text-terminal-muted leading-relaxed">
+                                Temel olasılıktan ileri çıkarım ve regresyona kadar istatistik kavramlarına dair teknik notlar ve formüller.
+                            </p>
+                        </div>
+                        <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-terminal-muted pt-4 border-t border-terminal-border">
+                            00 KAYIT
+                        </div>
+                    </button>
+
+                    <button onclick="switchTab('sims')" class="group text-left p-6 sm:p-7 hover:bg-terminal-surface transition-colors flex flex-col justify-between space-y-6 focus:outline-none">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.1em]">
+                                <span class="text-terminal-brass">03</span>
+                                <span class="text-terminal-muted group-hover:text-terminal-brass transition-colors">→</span>
+                            </div>
+                            <h3 class="font-editorial text-2xl font-normal text-terminal-text group-hover:text-terminal-brass transition-colors">
+                                Simülasyonlar
+                            </h3>
+                            <p class="text-sm text-terminal-muted leading-relaxed">
+                                Python ve R ile geliştirilen Monte Carlo deneyleri, olasılık simülasyonları ve nicel test araçları.
+                            </p>
+                        </div>
+                        <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-terminal-muted pt-4 border-t border-terminal-border">
+                            00 MODEL
+                        </div>
+                    </button>
                 </div>
             </div>
         </section>
@@ -240,32 +349,44 @@
         <!-- =========================================================
              VIEW 2: VAKA ÇALIŞMALARI (CASE STUDIES)
         ========================================================== -->
-        <section id="view-cases" class="view-section space-y-10">
-            <div class="max-w-2xl space-y-3">
-                <span class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark">Vaka Çalışmaları</span>
-                <h1 class="font-serif-editorial text-3xl font-semibold text-slate-900 dark:text-slate-100">Metodolojik İncelemeler</h1>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Bu bölümde, bir iddiayı veya veri setini doğrudan kabul etmek ya da reddetmek yerine hangi istatistiksel çerçevenin (frekansçı, Bayesyen, bilgi teorisi) daha genel ve güvenilir bir sonuç vereceği incelenir.
+        <section id="view-cases" class="view-section space-y-12">
+            <div class="border-b border-terminal-border pb-10 space-y-4">
+                <div class="font-mono text-xs uppercase tracking-[0.14em] text-terminal-brass">
+                    § 01 — CASE STUDIES
+                </div>
+                <h1 class="font-editorial text-3xl sm:text-5xl font-normal text-terminal-text">
+                    Metodolojik İncelemeler
+                </h1>
+                <p class="text-[15px] text-terminal-muted leading-relaxed max-w-2xl">
+                    Bir iddiayı veya veri setini doğrudan kabul etmek ya da reddetmek yerine hangi istatistiksel çerçevenin (frekansçı, Bayesyen, bilgi teorisi) daha güvenilir bir sonuç üreteceği incelenir.
                 </p>
             </div>
 
-            <!-- Filter Pills -->
-            <div class="flex flex-wrap gap-2 text-xs font-mono">
-                <button onclick="filterCases('all')" class="case-filter-btn px-3 py-1.5 rounded-full bg-accent text-white dark:bg-accent-dark dark:text-slate-900 transition-colors" data-filter="all">Tümü (0)</button>
-                <button onclick="filterCases('Metodoloji')" class="case-filter-btn px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-filter="Metodoloji">Metodoloji</button>
-                <button onclick="filterCases('Bayesyen')" class="case-filter-btn px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-filter="Bayesyen">Bayesyen</button>
-                <button onclick="filterCases('Hipotez Testi')" class="case-filter-btn px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-filter="Hipotez Testi">Hipotez Testi</button>
+            <!-- Sharp Filter Strip -->
+            <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em]">
+                <button onclick="filterCases('all')" class="case-filter-btn px-3 py-1.5 border border-terminal-brass bg-terminal-surface text-terminal-brass transition-colors" data-filter="all">TÜMÜ [00]</button>
+                <button onclick="filterCases('Metodoloji')" class="case-filter-btn px-3 py-1.5 border border-terminal-border text-terminal-muted hover:text-terminal-text hover:border-terminal-muted transition-colors" data-filter="Metodoloji">METODOLOJİ</button>
+                <button onclick="filterCases('Bayesyen')" class="case-filter-btn px-3 py-1.5 border border-terminal-border text-terminal-muted hover:text-terminal-text hover:border-terminal-muted transition-colors" data-filter="Bayesyen">BAYESYEN</button>
+                <button onclick="filterCases('Hipotez Testi')" class="case-filter-btn px-3 py-1.5 border border-terminal-border text-terminal-muted hover:text-terminal-text hover:border-terminal-muted transition-colors" data-filter="Hipotez Testi">HİPOTEZ TESTİ</button>
             </div>
 
-            <!-- Case Cards Empty State -->
-            <div id="case-grid">
-                <div class="p-8 sm:p-10 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
-                    <p class="font-serif-editorial text-lg text-slate-700 dark:text-slate-300">
-                        Henüz eklenmiş bir vaka çalışması yok.
-                    </p>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">
-                        Yeni metodolojik incelemeler hazırlandıkça burada paylaşılacak.
-                    </p>
+            <!-- Case Ledger -->
+            <div class="border-t border-b border-terminal-border" id="case-grid">
+                <div class="hidden sm:grid grid-cols-12 gap-4 px-4 py-2.5 bg-terminal-surface border-b border-terminal-border font-mono text-[10px] uppercase tracking-[0.12em] text-terminal-muted">
+                    <div class="col-span-1">NO.</div>
+                    <div class="col-span-3">ETİKET</div>
+                    <div class="col-span-6">VAKA BAŞLIĞI</div>
+                    <div class="col-span-2 text-right">TARİH</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-4 py-6 items-baseline">
+                    <div class="sm:col-span-1 font-mono text-xs text-terminal-muted tabular-nums">00</div>
+                    <div class="sm:col-span-3 font-mono text-[11px] uppercase tracking-wider text-terminal-muted">
+                        <span class="border border-terminal-border px-2 py-0.5 bg-terminal-surface">BOŞ</span>
+                    </div>
+                    <div class="sm:col-span-6 text-sm text-terminal-muted">
+                        Henüz eklenmiş bir vaka çalışması yok. Yeni metodolojik incelemeler hazırlandıkça burada listelenecek.
+                    </div>
+                    <div class="sm:col-span-2 font-mono text-xs text-terminal-muted sm:text-right tabular-nums">—</div>
                 </div>
             </div>
         </section>
@@ -273,114 +394,163 @@
         <!-- =========================================================
              VIEW 3: ÖĞRENME GÜNLÜĞÜ (NOTES / LOG)
         ========================================================== -->
-        <section id="view-notes" class="view-section space-y-10">
-            <div class="max-w-2xl space-y-3">
-                <span class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark">Öğrenme Günlüğü</span>
-                <h1 class="font-serif-editorial text-3xl font-semibold text-slate-900 dark:text-slate-100">Notlar ve Sezgisel Çıkarımlar</h1>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Olasılık ve istatistik kavramlarının sezgisel özetleri ve formüllerin arkasındaki mantığı sorgulayan kronolojik kayıtlar.
+        <section id="view-notes" class="view-section space-y-12">
+            <div class="border-b border-terminal-border pb-10 space-y-4">
+                <div class="font-mono text-xs uppercase tracking-[0.14em] text-terminal-brass">
+                    § 01 — RESEARCH LOG
+                </div>
+                <h1 class="font-editorial text-3xl sm:text-5xl font-normal text-terminal-text">
+                    Öğrenme Günlüğü
+                </h1>
+                <p class="text-[15px] text-terminal-muted leading-relaxed max-w-2xl">
+                    Olasılık ve istatistik kavramlarının sezgisel özetleri, ispat parçaları ve formüllerin arkasındaki mantığı sorgulayan kronolojik kayıtlar.
                 </p>
             </div>
 
-            <div class="p-8 sm:p-10 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
-                <p class="font-serif-editorial text-lg text-slate-700 dark:text-slate-300">
-                    Henüz eklenmiş bir günlük notu yok.
-                </p>
-                <p class="text-sm text-slate-500 dark:text-slate-400">
-                    Kavram notları ve formül incelemeleri eklendikçe burada yer alacak.
-                </p>
+            <!-- Notes Ledger -->
+            <div class="border-t border-b border-terminal-border">
+                <div class="hidden sm:grid grid-cols-12 gap-4 px-4 py-2.5 bg-terminal-surface border-b border-terminal-border font-mono text-[10px] uppercase tracking-[0.12em] text-terminal-muted">
+                    <div class="col-span-1">NO.</div>
+                    <div class="col-span-3">KONU</div>
+                    <div class="col-span-6">BAŞLIK</div>
+                    <div class="col-span-2 text-right">TARİH</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-4 py-6 items-baseline">
+                    <div class="sm:col-span-1 font-mono text-xs text-terminal-muted tabular-nums">00</div>
+                    <div class="sm:col-span-3 font-mono text-[11px] uppercase tracking-wider text-terminal-muted">
+                        <span class="border border-terminal-border px-2 py-0.5 bg-terminal-surface">BOŞ</span>
+                    </div>
+                    <div class="sm:col-span-6 text-sm text-terminal-muted">
+                        Henüz eklenmiş bir günlük notu yok. Kavram notları ve teknik özetler eklendikçe burada yer alacak.
+                    </div>
+                    <div class="sm:col-span-2 font-mono text-xs text-terminal-muted sm:text-right tabular-nums">—</div>
+                </div>
             </div>
         </section>
 
         <!-- =========================================================
              VIEW 4: SİMÜLASYONLAR / PROJELER
         ========================================================== -->
-        <section id="view-sims" class="view-section space-y-10">
-            <div class="max-w-2xl space-y-3">
-                <span class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark">Simülasyonlar & Projeler</span>
-                <h1 class="font-serif-editorial text-3xl font-semibold text-slate-900 dark:text-slate-100">Kod, Deneyler ve Araçlar</h1>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Teorik istatistiği somutlaştırmak için geliştirilen Python ve R betikleri, veri deneyleri ve etkileşimli simülasyonlar.
+        <section id="view-sims" class="view-section space-y-12">
+            <div class="border-b border-terminal-border pb-10 space-y-4">
+                <div class="font-mono text-xs uppercase tracking-[0.14em] text-terminal-brass">
+                    § 01 — SIMULATIONS &amp; MODELS
+                </div>
+                <h1 class="font-editorial text-3xl sm:text-5xl font-normal text-terminal-text">
+                    Kod, Deneyler ve Araçlar
+                </h1>
+                <p class="text-[15px] text-terminal-muted leading-relaxed max-w-2xl">
+                    Teorik istatistiği somutlaştırmak için geliştirilen Python ve R betikleri, Monte Carlo deneyleri ve etkileşimli simülasyonlar.
                 </p>
             </div>
 
-            <div class="p-8 sm:p-10 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
-                <p class="font-serif-editorial text-lg text-slate-700 dark:text-slate-300">
-                    Henüz eklenmiş bir simülasyon veya proje yok.
-                </p>
-                <p class="text-sm text-slate-500 dark:text-slate-400">
-                    Kod örnekleri ve etkileşimli araçlar hazırlandıkça burada yayınlanacak.
-                </p>
+            <!-- Simulations Ledger -->
+            <div class="border-t border-b border-terminal-border">
+                <div class="hidden sm:grid grid-cols-12 gap-4 px-4 py-2.5 bg-terminal-surface border-b border-terminal-border font-mono text-[10px] uppercase tracking-[0.12em] text-terminal-muted">
+                    <div class="col-span-1">NO.</div>
+                    <div class="col-span-3">ORTAM</div>
+                    <div class="col-span-6">MODEL / ARAÇ</div>
+                    <div class="col-span-2 text-right">DURUM</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-4 py-6 items-baseline">
+                    <div class="sm:col-span-1 font-mono text-xs text-terminal-muted tabular-nums">00</div>
+                    <div class="sm:col-span-3 font-mono text-[11px] uppercase tracking-wider text-terminal-muted">
+                        <span class="border border-terminal-border px-2 py-0.5 bg-terminal-surface">PYTHON / R</span>
+                    </div>
+                    <div class="sm:col-span-6 text-sm text-terminal-muted">
+                        Henüz eklenmiş bir simülasyon veya araç yok. Deneyler tamamlandıkça burada yayınlanacak.
+                    </div>
+                    <div class="sm:col-span-2 font-mono text-xs text-terminal-muted sm:text-right uppercase">BEKLEMEDE</div>
+                </div>
             </div>
         </section>
 
         <!-- =========================================================
-             VIEW 5: HAKKINDA / MANİFESTO
+             VIEW 5: HAKKINDA
         ========================================================== -->
-        <section id="view-about" class="view-section max-w-3xl space-y-10">
-            <div class="space-y-3">
-                <span class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark">Hakkında & Manifesto</span>
-                <h1 class="font-serif-editorial text-3xl font-semibold text-slate-900 dark:text-slate-100">Statistician's Diary</h1>
-                <p class="font-mono text-sm text-slate-500 dark:text-slate-400">İstatistik, Olasılık & Metodoloji Günlüğü</p>
+        <section id="view-about" class="view-section max-w-3xl space-y-12">
+            <div class="border-b border-terminal-border pb-10 space-y-4">
+                <div class="font-mono text-xs uppercase tracking-[0.14em] text-terminal-brass">
+                    § 01 — NOT
+                </div>
+                <h1 class="font-editorial text-3xl sm:text-5xl font-normal text-terminal-text">
+                    Statistician's Diary
+                </h1>
+                <p class="font-mono text-xs uppercase tracking-[0.1em] text-terminal-muted">
+                    İSTATİSTİK · ÇALIŞMA DEFTERİ
+                </p>
             </div>
 
-            <blockquote class="border-l-2 border-accent dark:border-accent-dark pl-5 py-1 font-serif-editorial text-xl italic text-slate-800 dark:text-slate-200 leading-relaxed">
-                "Buradaki yazılar kesin doğrular değil, istatistiksel düşünme sürecinin zaman içindeki kaydıdır."
+            <blockquote class="border-l border-terminal-brass pl-6 py-1 font-editorial text-2xl italic text-terminal-text leading-snug">
+                "Burada göreceğiniz hiçbir şey değişmez değildir."
             </blockquote>
 
-            <div class="space-y-5 text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div class="space-y-5 text-[15px] text-terminal-muted leading-relaxed">
                 <p>
-                    <strong>Statistician's Diary</strong>, veriyle ve belirsizlikle daha sağlam düşünme pratiğini belgelemek için oluşturulmuş bağımsız bir dijital bahçedir.
+                    Bu alanda <strong class="text-terminal-text font-medium">öğrenme sürecindeyim</strong>. Burayı bitmiş fikirler ya da kesin doğrular yayınlamak için değil; öğrenirken kafama takılanları, denemelerimi ve notlarımı bir arada tutmak için açtım.
                 </p>
                 <p>
-                    Bir hipotezi test ederken hangi varsayımları yaptığımız, örneklemi nasıl kurguladığımız ve şans faktörünü nasıl ölçtüğümüz çoğu zaman çıkan tek bir sayıdan çok daha öğreticidir. Burada yer alan notlar zamanla güncellenecek; yöntem değişiklikleri ve yeni bulgular şeffaflıkla kaydedilecektir.
+                    Bu yüzden burada göreceğiniz hiçbir yazı, yorum veya yaklaşım sabit kalmak zorunda değil. Yeni şeyler öğrendikçe, fikrim ve <em class="text-terminal-text">bilinç akışım</em> değiştikçe buradaki her şey de benimle beraber değişecek.
                 </p>
             </div>
 
-            <div class="p-6 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 space-y-3">
-                <h2 class="font-serif-editorial text-lg font-medium text-slate-900 dark:text-slate-100">Odak Alanları</h2>
-                <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-600 dark:text-slate-300">
-                    <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Olasılık Teorisi</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Hipotez Testleri & Metodoloji</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Bayesyen Çıkarım</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">İstatistiksel Modelleme</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Python & R ile Simülasyon</span>
+            <!-- Specification Table -->
+            <div class="border-t border-b border-terminal-border divide-y divide-terminal-border font-mono text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-3 py-4 gap-2">
+                    <div class="text-terminal-muted uppercase tracking-[0.1em]">DURUM</div>
+                    <div class="sm:col-span-2 text-terminal-text font-sans text-sm">
+                        Öğrenme aşamasında · Sürekli güncellenen notlar
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 py-4 gap-2">
+                    <div class="text-terminal-muted uppercase tracking-[0.1em]">İLGİ ALANLARI</div>
+                    <div class="sm:col-span-2 text-terminal-text font-sans text-sm">
+                        Olasılık, Hipotez Testleri, Bayesyen Çıkarım, İstatistiksel Modelleme, Piyasalar, Python &amp; R
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 py-4 gap-2">
+                    <div class="text-terminal-muted uppercase tracking-[0.1em]">KAYNAK KOD</div>
+                    <div class="sm:col-span-2">
+                        <a href="https://github.com/statisticiansdiary" target="_blank" rel="noopener noreferrer" class="text-terminal-brass hover:underline">
+                            github.com/statisticiansdiary ↗
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- READER MODAL (Article Viewer) -->
-    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/55 backdrop-blur-sm" role="dialog" aria-modal="true">
-        <div class="relative w-full max-w-3xl max-h-[90vh] bg-paper-card dark:bg-paper-darkCard border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+    <!-- READER MODAL (Sharp Editorial Viewer) -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-terminal-bg/85 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="relative w-full max-w-3xl max-h-[88vh] bg-terminal-bg border border-terminal-border flex flex-col overflow-hidden">
             <!-- Modal Header -->
-            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-paper-light/60 dark:bg-paper-dark/60">
-                <span id="modal-category" class="font-mono text-xs uppercase tracking-wider text-accent dark:text-accent-dark"></span>
-                <button onclick="closeArticle()" aria-label="Kapat" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
+            <div class="flex items-center justify-between px-6 py-4 border-b border-terminal-border bg-terminal-surface">
+                <span id="modal-category" class="font-mono text-[11px] uppercase tracking-[0.12em] text-terminal-brass"></span>
+                <button onclick="closeArticle()" aria-label="Kapat" class="px-2.5 py-1 border border-terminal-border font-mono text-[11px] uppercase tracking-wider text-terminal-muted hover:text-terminal-text hover:border-terminal-muted transition-colors">
+                    KAPAT [ESC]
                 </button>
             </div>
             <!-- Modal Body -->
             <div class="px-6 sm:px-10 py-8 overflow-y-auto space-y-6">
-                <div class="space-y-2">
-                    <div id="modal-date" class="font-mono text-xs text-slate-400"></div>
-                    <h2 id="modal-title" class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-slate-100 leading-snug"></h2>
-                    <div id="modal-tags" class="flex flex-wrap gap-2 pt-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"></div>
+                <div class="space-y-3 border-b border-terminal-border pb-6">
+                    <div id="modal-date" class="font-mono text-xs text-terminal-muted tabular-nums"></div>
+                    <h2 id="modal-title" class="font-editorial text-2xl sm:text-4xl font-normal text-terminal-text leading-tight"></h2>
+                    <div id="modal-tags" class="flex flex-wrap gap-2 pt-1 font-mono text-[10px] uppercase tracking-wider text-terminal-muted"></div>
                 </div>
-                <div id="modal-content" class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base"></div>
+                <div id="modal-content" class="space-y-4 text-terminal-text/90 leading-relaxed text-[15px]"></div>
             </div>
         </div>
     </div>
 
     <!-- FOOTER -->
-    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 mt-auto">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
-            <div>© 2026 Statistician's Diary · İstatistik Notları & Araştırma Günlüğü</div>
-            <div class="flex items-center gap-5">
-                <a href="https://github.com/statisticiansdiary" target="_blank" rel="noopener noreferrer" class="hover:text-accent dark:hover:text-accent-dark transition-colors">GitHub</a>
+    <footer class="border-t border-terminal-border mt-auto">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-terminal-muted">
+            <div>© 2026 STATISTICIAN'S DIARY · ISSUE 01</div>
+            <div class="flex items-center gap-4">
+                <span>ANKARA</span>
+                <span class="text-terminal-border">/</span>
+                <a href="https://github.com/statisticiansdiary" target="_blank" rel="noopener noreferrer" class="hover:text-terminal-brass transition-colors">GITHUB ↗</a>
             </div>
         </div>
     </footer>
@@ -405,7 +575,6 @@
 
         // Tab Navigation Logic
         function switchTab(tabId) {
-            // Hide all sections
             document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
             const target = document.getElementById('view-' + tabId);
             if (target) {
@@ -416,26 +585,25 @@
             // Update desktop nav active styling
             document.querySelectorAll('.nav-link').forEach(btn => {
                 if (btn.dataset.nav === tabId) {
-                    btn.classList.add('text-accent', 'dark:text-accent-dark', 'border-accent', 'dark:border-accent-dark');
-                    btn.classList.remove('text-slate-600', 'dark:text-slate-400', 'border-transparent');
+                    btn.classList.add('text-terminal-brass', 'border-terminal-brass');
+                    btn.classList.remove('text-terminal-muted', 'border-transparent');
                 } else {
-                    btn.classList.remove('text-accent', 'dark:text-accent-dark', 'border-accent', 'dark:border-accent-dark');
-                    btn.classList.add('text-slate-600', 'dark:text-slate-400', 'border-transparent');
+                    btn.classList.remove('text-terminal-brass', 'border-terminal-brass');
+                    btn.classList.add('text-terminal-muted', 'border-transparent');
                 }
             });
 
             // Update mobile nav active styling
             document.querySelectorAll('.mobile-nav-link').forEach(btn => {
                 if (btn.dataset.navMobile === tabId) {
-                    btn.classList.add('text-accent', 'dark:text-accent-dark', 'bg-accent/5', 'dark:bg-accent-dark/10');
-                    btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+                    btn.classList.add('text-terminal-brass');
+                    btn.classList.remove('text-terminal-muted');
                 } else {
-                    btn.classList.remove('text-accent', 'dark:text-accent-dark', 'bg-accent/5', 'dark:bg-accent-dark/10');
-                    btn.classList.add('text-slate-600', 'dark:text-slate-300');
+                    btn.classList.remove('text-terminal-brass');
+                    btn.classList.add('text-terminal-muted');
                 }
             });
 
-            // Close mobile menu and scroll to top
             document.getElementById('mobile-menu').classList.add('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -444,17 +612,17 @@
         function filterCases(tag) {
             document.querySelectorAll('.case-filter-btn').forEach(btn => {
                 if (btn.dataset.filter === tag) {
-                    btn.classList.add('bg-accent', 'text-white', 'dark:bg-accent-dark', 'dark:text-slate-900');
-                    btn.classList.remove('border', 'border-slate-300', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
+                    btn.classList.add('border-terminal-brass', 'bg-terminal-surface', 'text-terminal-brass');
+                    btn.classList.remove('border-terminal-border', 'text-terminal-muted');
                 } else {
-                    btn.classList.remove('bg-accent', 'text-white', 'dark:bg-accent-dark', 'dark:text-slate-900');
-                    btn.classList.add('border', 'border-slate-300', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
+                    btn.classList.remove('border-terminal-brass', 'bg-terminal-surface', 'text-terminal-brass');
+                    btn.classList.add('border-terminal-border', 'text-terminal-muted');
                 }
             });
 
             document.querySelectorAll('.case-card').forEach(card => {
                 if (tag === 'all' || card.dataset.tags.includes(tag)) {
-                    card.style.display = 'flex';
+                    card.style.display = 'grid';
                 } else {
                     card.style.display = 'none';
                 }
@@ -469,7 +637,7 @@
             document.getElementById('modal-category').textContent = data.category;
             document.getElementById('modal-date').textContent = data.date;
             document.getElementById('modal-title').textContent = data.title;
-            document.getElementById('modal-tags').innerHTML = data.tags.map(t => `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${t}</span>`).join('');
+            document.getElementById('modal-tags').innerHTML = data.tags.map(t => `<span class="px-2 py-0.5 border border-terminal-border bg-terminal-surface">${t}</span>`).join('');
             document.getElementById('modal-content').innerHTML = data.content;
 
             const modal = document.getElementById('article-modal');
@@ -498,33 +666,6 @@
         // Mobile menu toggle
         document.getElementById('mobile-menu-btn').addEventListener('click', () => {
             document.getElementById('mobile-menu').classList.toggle('hidden');
-        });
-
-        // Dark Mode Toggle with localStorage persistence
-        const themeToggle = document.getElementById('theme-toggle');
-        const sunIcon = document.getElementById('sun-icon');
-        const moonIcon = document.getElementById('moon-icon');
-
-        function applyTheme(isDark) {
-            if (isDark) {
-                document.documentElement.classList.add('dark');
-                sunIcon.classList.remove('hidden');
-                moonIcon.classList.add('hidden');
-            } else {
-                document.documentElement.classList.remove('dark');
-                sunIcon.classList.add('hidden');
-                moonIcon.classList.remove('hidden');
-            }
-        }
-
-        // Initialize theme (Light mode default)
-        const savedTheme = localStorage.getItem('sd-theme');
-        applyTheme(savedTheme === 'dark');
-
-        themeToggle.addEventListener('click', () => {
-            const isDark = !document.documentElement.classList.contains('dark');
-            applyTheme(isDark);
-            localStorage.setItem('sd-theme', isDark ? 'dark' : 'light');
         });
     </script>
 </body>
