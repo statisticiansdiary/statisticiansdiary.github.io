@@ -226,7 +226,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-terminal-border pt-6 gap-y-5 font-mono tabular-nums">
                     <div class="sm:border-r sm:border-terminal-border sm:pr-6">
                         <div class="text-[10px] uppercase tracking-[0.12em] text-terminal-muted mb-1">TOPLAM KAYIT</div>
-                        <div class="text-lg text-terminal-text">01</div>
+                        <div class="text-lg text-terminal-text">02</div>
                     </div>
                     <div class="sm:border-r sm:border-terminal-border sm:px-6">
                         <div class="text-[10px] uppercase tracking-[0.12em] text-terminal-muted mb-1">VAKA ÇALIŞMASI</div>
@@ -234,7 +234,7 @@
                     </div>
                     <div class="sm:border-r sm:border-terminal-border sm:px-6">
                         <div class="text-[10px] uppercase tracking-[0.12em] text-terminal-muted mb-1">SİMÜLASYON</div>
-                        <div class="text-lg text-terminal-text">00</div>
+                        <div class="text-lg text-terminal-text">01</div>
                     </div>
                     <div class="sm:pl-6">
                         <div class="text-[10px] uppercase tracking-[0.12em] text-terminal-muted mb-1">SON GÜNCELLEME</div>
@@ -265,6 +265,16 @@
 
                     <!-- Ledger Body -->
                     <div id="home-ledger" class="divide-y divide-terminal-border">
+                        <button onclick="openArticle('walk-forward-backtest-9yr')" class="ledger-row group w-full text-left grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-4 py-5 items-baseline focus:outline-none">
+                            <div class="sm:col-span-1 font-mono text-xs text-terminal-brass tabular-nums">02</div>
+                            <div class="sm:col-span-3 font-mono text-[11px] uppercase tracking-wider text-terminal-muted">
+                                <span class="border border-terminal-border px-2 py-0.5 bg-terminal-surface">SİMÜLASYON</span>
+                            </div>
+                            <div class="sm:col-span-6 font-editorial text-lg text-terminal-text group-hover:text-terminal-brass transition-colors">
+                                From Simulation to Real Data: Building a 9-Year Walk-Forward Backtest
+                            </div>
+                            <div class="sm:col-span-2 font-mono text-xs text-terminal-muted sm:text-right tabular-nums">2026.12.24</div>
+                        </button>
                         <button onclick="openArticle('why-this-site')" class="ledger-row group w-full text-left grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-4 py-5 items-baseline focus:outline-none">
                             <div class="sm:col-span-1 font-mono text-xs text-terminal-brass tabular-nums">01</div>
                             <div class="sm:col-span-3 font-mono text-[11px] uppercase tracking-wider text-terminal-muted">
@@ -339,7 +349,7 @@
                             </p>
                         </div>
                         <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-terminal-muted pt-4 border-t border-terminal-border">
-                            00 MODEL
+                            01 MODEL
                         </div>
                     </button>
                 </div>
@@ -454,15 +464,17 @@
                     <div class="col-span-6">MODEL / ARAÇ</div>
                     <div class="col-span-2 text-right">DURUM</div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-4 py-6 items-baseline">
-                    <div class="sm:col-span-1 font-mono text-xs text-terminal-muted tabular-nums">00</div>
-                    <div class="sm:col-span-3 font-mono text-[11px] uppercase tracking-wider text-terminal-muted">
-                        <span class="border border-terminal-border px-2 py-0.5 bg-terminal-surface">PYTHON / R</span>
-                    </div>
-                    <div class="sm:col-span-6 text-sm text-terminal-muted">
-                        Henüz eklenmiş bir simülasyon veya araç yok. Deneyler tamamlandıkça burada yayınlanacak.
-                    </div>
-                    <div class="sm:col-span-2 font-mono text-xs text-terminal-muted sm:text-right uppercase">BEKLEMEDE</div>
+                <div class="divide-y divide-terminal-border">
+                    <button onclick="openArticle('walk-forward-backtest-9yr')" class="ledger-row group w-full text-left grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-4 py-5 items-baseline focus:outline-none">
+                        <div class="sm:col-span-1 font-mono text-xs text-terminal-brass tabular-nums">01</div>
+                        <div class="sm:col-span-3 font-mono text-[11px] uppercase tracking-wider text-terminal-muted">
+                            <span class="border border-terminal-border px-2 py-0.5 bg-terminal-surface">BACKTEST / QUANT</span>
+                        </div>
+                        <div class="sm:col-span-6 font-editorial text-lg text-terminal-text group-hover:text-terminal-brass transition-colors">
+                            From Simulation to Real Data: Building a 9-Year Walk-Forward Backtest
+                        </div>
+                        <div class="sm:col-span-2 font-mono text-xs text-terminal-brass sm:text-right uppercase">YAYINDA</div>
+                    </button>
                 </div>
             </div>
         </section>
@@ -561,6 +573,203 @@
     <script>
         // Structured article content with LaTeX formulas
         const articles = {
+            'walk-forward-backtest-9yr': {
+                category: '§ 01 — SIMULATIONS & MODELS',
+                date: '2026.12.24',
+                title: 'From Simulation to Real Data: Building a 9-Year Walk-Forward Backtest',
+                tags: ['SIMULATION', 'BACKTEST', 'BIST', 'US EQUITIES', '36 QUARTERS'],
+                content: `
+                    <figure class="border border-terminal-border bg-terminal-surface">
+                        <img src="assets/walk-forward-backtest-9yr.jpg" alt="9-Year Walk-Forward Backtesting: BIST vs. US Markets" class="w-full h-auto block">
+                        <figcaption class="px-4 py-2.5 border-t border-terminal-border font-mono text-[10px] uppercase tracking-[0.1em] text-terminal-muted">
+                            FIG 01 — 9-YEAR WALK-FORWARD BACKTESTING: BIST VS. US MARKETS (2017–2026)
+                        </figcaption>
+                    </figure>
+
+                    <div class="border border-terminal-border bg-terminal-surface px-4 py-3 font-mono text-[11px] text-terminal-muted space-y-1">
+                        <div><span class="text-terminal-brass">CATEGORY:</span> Case Studies / Quantitative Learning Log</div>
+                        <div><span class="text-terminal-brass">WINDOW:</span> November 2017 – November 2026 (36 Quarters)</div>
+                        <div><span class="text-terminal-brass">MARKETS:</span> BIST (Energy, Banking, Manufacturing) &amp; US Equities (Energy / Utilities)</div>
+                    </div>
+
+                    <blockquote class="border-l border-terminal-brass pl-5 py-1 text-terminal-muted italic">
+                        <strong class="text-terminal-text not-italic font-medium">Author's Note:</strong> This post documents an iterative learning process, not a finished trading system. It traces how an initially naive, simulation-based stock screening idea broke down when confronted with real financial statements—and how fixing those flaws turned it into a structured, out-of-sample research framework.
+                    </blockquote>
+
+                    <h3 class="font-editorial text-2xl text-terminal-text pt-4 border-t border-terminal-border">1. Purpose and Research Question</h3>
+                    <p>The core question behind this project was straightforward:</p>
+                    <blockquote class="border-l border-terminal-brass pl-5 py-1 text-terminal-text">
+                        <strong>Can simple, sector-specific fundamental ratios systematically isolate companies that beat both their sector index and inflation—not in hindsight, but strictly using data available on the day financial statements are published?</strong>
+                    </blockquote>
+                    <p>To answer this without fooling myself, the experiment had to evolve through three distinct stages:</p>
+                    <ol class="list-decimal pl-5 space-y-1.5 text-terminal-text/90">
+                        <li>Moving from <strong>synthetic/simulated assumptions</strong> to <strong>100% real historical financials and prices</strong>.</li>
+                        <li>Moving from <strong>in-sample hindsight</strong> to a strict <strong>point-in-time, walk-forward</strong> calendar.</li>
+                        <li>Moving from <strong>fixed numerical thresholds</strong> to <strong>regime-adaptive, orthogonal factor scoring</strong> that survives accounting breaks (like inflation accounting in Türkiye) and delisted/bankrupt companies.</li>
+                    </ol>
+
+                    <h3 class="font-editorial text-2xl text-terminal-text pt-4 border-t border-terminal-border">2. Methodology and Key Assumptions</h3>
+
+                    <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-terminal-brass pt-2">A. Walk-Forward (Zero Look-Ahead) Calendar</h4>
+                    <p>For every quarter over 9 years (36 quarters), selection and return measurement were strictly separated:</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-terminal-text/90">
+                        <li><strong>$t_0$ (Signal Date):</strong> The filing deadline week when quarterly statements actually became public (e.g., May for Q1, August for Q2, November for Q3, March for Q4). For US equities, exact SEC <code class="font-mono text-xs px-1.5 py-0.5 bg-terminal-surface border border-terminal-border">filing_date &lt;= rebalance_date</code> filtering was enforced.</li>
+                        <li><strong>$t_0 \\rightarrow t_{+3\\text{ months}}$ (Holding Period):</strong> The portfolio was held untouched for the following 3 months and evaluated against both the sector benchmark and official cumulative inflation (TÜFE for Türkiye, CPI for the US).</li>
+                    </ul>
+
+                    <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-terminal-brass pt-2">B. Survivorship Bias Control</h4>
+                    <p>A major flaw in retail backtests is testing today's survivors as if they existed in 2017. To eliminate this:</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-terminal-text/90">
+                        <li>Companies only entered the candidate universe <strong>after their actual IPO date</strong>.</li>
+                        <li>Delisted and bankrupt firms were kept in the historical pool until their exit (e.g., <strong>BMELK</strong> in BIST Energy, <strong>DENIZ</strong> in BIST Banking, and <strong>FENIS, ROYAL, GENYH, ESEMS, MEMSA</strong> in BIST Manufacturing). None of the bankrupt firms passed the quality filters before failing.</li>
+                    </ul>
+
+                    <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-terminal-brass pt-2">C. Why Static Thresholds Failed (and How the Model Adapted)</h4>
+                    <p>Initially, fixed rules (e.g., <code class="font-mono text-xs px-1.5 py-0.5 bg-terminal-surface border border-terminal-border">ROIC &gt;= 14%</code>, <code class="font-mono text-xs px-1.5 py-0.5 bg-terminal-surface border border-terminal-border">Interest Coverage &gt;= 2.5x</code>) looked great on simulated data. On real BIST data, <strong>TMS 29 inflation accounting</strong> (introduced after late 2023) revalued fixed assets upward, inflating invested capital and depreciation. Overnight, the median ROIC of pure electricity generators collapsed from <strong>15.81%</strong> (2022/09) to <strong>0.24%</strong> (2026/09)—causing static filters to reject the entire sector.</p>
+                    <p>To fix this and address multicollinearity, the final framework (<strong>v2.0</strong>) adopted:</p>
+                    <ol class="list-decimal pl-5 space-y-2 text-terminal-text/90">
+                        <li><strong>Within-Subsector Percentile Ranking:</strong> Comparing companies only against peers in their own sub-sector (e.g., keeping Defense separate from Food, and Regulated Utilities separate from IPPs).</li>
+                        <li><strong>Level + Momentum ($\\Delta$):</strong> Pairing absolute profitability with quarterly change ($\\Delta \\text{ROIC}$, $\\Delta \\text{EBITDA Margin}$).</li>
+                        <li><strong>Four Orthogonal Pillars:</strong>
+                            <ul class="list-disc pl-5 mt-1 space-y-1 text-terminal-muted">
+                                <li><em>Capital Efficiency &amp; Momentum</em> (<code class="font-mono text-xs text-terminal-text">ROIC</code>, $\\Delta \\text{ROIC}$)</li>
+                                <li><em>Cash &amp; Working Capital Quality</em> (<code class="font-mono text-xs text-terminal-text">FCF Margin</code>, <code class="font-mono text-xs text-terminal-text">CCC</code> / Cash Conversion Cycle in Manufacturing)</li>
+                                <li><em>Balance Sheet Resilience</em> (<code class="font-mono text-xs text-terminal-text">Net Debt / EBITDA</code> or <code class="font-mono text-xs text-terminal-text">Interest Coverage</code>)</li>
+                                <li><em>Valuation Anchor</em> (<code class="font-mono text-xs text-terminal-text">EV / EBITDA</code>, <code class="font-mono text-xs text-terminal-text">FCF Yield</code> — added in the US dataset where full historical market cap data existed)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Frictions &amp; Out-of-Sample Split:</strong> Turnover-adjusted transaction costs and slippage were deducted (e.g., up to <strong>0.40%</strong> per quarter in BIST Manufacturing, <strong>0.15%</strong> in US Utilities). For Manufacturing and US Energy, the first 16 quarters (2017–2021) served as <strong>In-Sample</strong>, and the last 20 quarters (2022–2026) served as <strong>Out-of-Sample</strong>.</li>
+                    </ol>
+
+                    <h3 class="font-editorial text-2xl text-terminal-text pt-4 border-t border-terminal-border">3. Core Empirical Findings (Real Data Only)</h3>
+
+                    <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-terminal-brass pt-2">Reality Check: Simulation vs. Real Data</h4>
+                    <p>Before switching to full real datasets for Energy, we compared the earlier simulated portfolio series against the real Fintables/KAP data (43 companies, 2,513 trading days):</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-terminal-text/90">
+                        <li>Quarterly directional correlation was surprisingly high ($r \\approx 0.66 - 0.82$, $R^2 \\approx 0.44 - 0.67$).</li>
+                        <li><strong>Crucial lesson:</strong> High correlation does <strong>not</strong> mean a model is "80% accurate." Small optimistic biases compounded exponentially over 36 quarters, producing a theoretical <strong>+30,904%</strong> in simulation versus <strong>+4,265%</strong> in reality. Correlation ignores scale, cumulative bias, and shared macro trends.</li>
+                    </ul>
+
+                    <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-terminal-brass pt-4">Cross-Market &amp; Sector Performance Summary (9-Year Walk-Forward)</h4>
+                    <div class="overflow-x-auto border border-terminal-border">
+                        <table class="w-full text-left border-collapse font-mono text-[11px] tabular-nums">
+                            <thead>
+                                <tr class="bg-terminal-surface border-b border-terminal-border text-terminal-muted uppercase tracking-wider">
+                                    <th class="px-3 py-2.5 font-normal">Universe / Market</th>
+                                    <th class="px-3 py-2.5 font-normal">Period</th>
+                                    <th class="px-3 py-2.5 font-normal text-right">Strategy (Net)</th>
+                                    <th class="px-3 py-2.5 font-normal text-right">Benchmark</th>
+                                    <th class="px-3 py-2.5 font-normal text-right">Inflation</th>
+                                    <th class="px-3 py-2.5 font-normal text-right">Real Return</th>
+                                    <th class="px-3 py-2.5 font-normal text-right">Alpha</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-terminal-border text-terminal-text">
+                                <tr>
+                                    <td class="px-3 py-2.5 font-sans"><strong>BIST Energy (XELKT, 43 firms)</strong></td>
+                                    <td class="px-3 py-2.5 text-terminal-muted">9Y (36Q)</td>
+                                    <td class="px-3 py-2.5 text-right text-terminal-brass">+4,265.37%</td>
+                                    <td class="px-3 py-2.5 text-right">+1,406.71%</td>
+                                    <td class="px-3 py-2.5 text-right">+1,507.23%</td>
+                                    <td class="px-3 py-2.5 text-right">+171.61%</td>
+                                    <td class="px-3 py-2.5 text-right text-terminal-brass">+189.73%</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2.5 font-sans"><strong>BIST Pure Generation (35 firms)</strong></td>
+                                    <td class="px-3 py-2.5 text-terminal-muted">9Y (36Q)</td>
+                                    <td class="px-3 py-2.5 text-right text-terminal-brass">+3,758.31%</td>
+                                    <td class="px-3 py-2.5 text-right">+1,406.71%</td>
+                                    <td class="px-3 py-2.5 text-right">+1,507.23%</td>
+                                    <td class="px-3 py-2.5 text-right">+140.06%</td>
+                                    <td class="px-3 py-2.5 text-right text-terminal-brass">+156.07%</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2.5 font-sans"><strong>BIST Manufacturing (270 firms)</strong></td>
+                                    <td class="px-3 py-2.5 text-terminal-muted">IS (17–21)</td>
+                                    <td class="px-3 py-2.5 text-right">+477.30%</td>
+                                    <td class="px-3 py-2.5 text-right">+128.53%</td>
+                                    <td class="px-3 py-2.5 text-right">+101.29%</td>
+                                    <td class="px-3 py-2.5 text-right">+186.80%</td>
+                                    <td class="px-3 py-2.5 text-right text-terminal-brass">+152.61%</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2.5 font-sans"><strong>BIST Manufacturing (270 firms)</strong></td>
+                                    <td class="px-3 py-2.5 text-terminal-muted">OOS (22–26)</td>
+                                    <td class="px-3 py-2.5 text-right">+771.42%</td>
+                                    <td class="px-3 py-2.5 text-right">+399.01%</td>
+                                    <td class="px-3 py-2.5 text-right">+698.45%</td>
+                                    <td class="px-3 py-2.5 text-right">+9.14%</td>
+                                    <td class="px-3 py-2.5 text-right text-terminal-brass">+74.63%</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2.5 font-sans"><strong>BIST Manufacturing (270 firms)</strong></td>
+                                    <td class="px-3 py-2.5 text-terminal-muted">9Y (36Q)</td>
+                                    <td class="px-3 py-2.5 text-right text-terminal-brass">+4,930.73%</td>
+                                    <td class="px-3 py-2.5 text-right">+1,040.41%</td>
+                                    <td class="px-3 py-2.5 text-right">+1,507.23%</td>
+                                    <td class="px-3 py-2.5 text-right">+213.01%</td>
+                                    <td class="px-3 py-2.5 text-right text-terminal-brass">+341.13%</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2.5 font-sans"><strong>US Energy &amp; Utilities (45, USD)</strong></td>
+                                    <td class="px-3 py-2.5 text-terminal-muted">IS (17–21)</td>
+                                    <td class="px-3 py-2.5 text-right">+23.38%</td>
+                                    <td class="px-3 py-2.5 text-right">+36.70%</td>
+                                    <td class="px-3 py-2.5 text-right">+12.44%</td>
+                                    <td class="px-3 py-2.5 text-right">+9.73%</td>
+                                    <td class="px-3 py-2.5 text-right text-terminal-muted">-9.74%</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2.5 font-sans"><strong>US Energy &amp; Utilities (45, USD)</strong></td>
+                                    <td class="px-3 py-2.5 text-terminal-muted">OOS (22–26)</td>
+                                    <td class="px-3 py-2.5 text-right">+115.56%</td>
+                                    <td class="px-3 py-2.5 text-right">+50.10%</td>
+                                    <td class="px-3 py-2.5 text-right">+20.19%</td>
+                                    <td class="px-3 py-2.5 text-right">+79.35%</td>
+                                    <td class="px-3 py-2.5 text-right text-terminal-brass">+43.61%</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2.5 font-sans"><strong>US Energy &amp; Utilities (45, USD)</strong></td>
+                                    <td class="px-3 py-2.5 text-terminal-muted">9Y (36Q)</td>
+                                    <td class="px-3 py-2.5 text-right text-terminal-brass">+165.96%</td>
+                                    <td class="px-3 py-2.5 text-right">+105.18%</td>
+                                    <td class="px-3 py-2.5 text-right">+35.14%</td>
+                                    <td class="px-3 py-2.5 text-right">+96.80%</td>
+                                    <td class="px-3 py-2.5 text-right text-terminal-brass">+29.62%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-sm text-terminal-muted italic">
+                        Note on US Valuation Anchor: Without valuation metrics (EV/EBITDA, FCF Yield), the US energy model returned +101.84% over 9 years—slightly trailing XLU (+105.18%). Adding the valuation anchor lifted the net return to +165.96%, beating both XLU (+43.61% alpha) and SPY (+31.49% alpha) in the 5-year out-of-sample window.
+                    </p>
+
+                    <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-terminal-brass pt-2">What Actually Separated Winners from Losers?</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-terminal-text/90">
+                        <li><strong>BIST Energy:</strong> Free Cash Flow (<code class="font-mono text-xs">FCF</code>) Margin was the sharpest separator across both 1 year (<strong>+8.23%</strong> median for winners vs. <strong>+2.12%</strong> for losers) and 9 years (<strong>+8.47%</strong> vs. <strong>+0.27%</strong>). Distribution/retail utilities structurally outperformed leveraged power generators.</li>
+                        <li><strong>BIST Manufacturing:</strong> Return on Equity (<code class="font-mono text-xs">ROE</code>: <strong>9.91%</strong> vs. <strong>6.25%</strong> out-of-sample median) and <code class="font-mono text-xs">ROIC</code> (<strong>10.47%</strong> vs. <strong>7.94%</strong>) led the separation, alongside Cash Conversion Cycle (<code class="font-mono text-xs">CCC</code>) discipline during high-rate periods.</li>
+                        <li><strong>BIST Banking (Real 2026/9 Reality Check):</strong> An early assumption that deposit banks earn &gt;5% NIM proved wrong once swap costs were deducted. True <strong>swap-adjusted NIM</strong> sits below 5% for deposit banks (e.g., <strong>GARAN 4.10%</strong>, <strong>AKBNK 3.76%</strong>, <strong>ISCTR 3.20%</strong>); only development banks without deposit-funding pressure (<strong>TSKB, KLNMA</strong>) exceed 5%.</li>
+                        <li><strong>US Energy &amp; Utilities:</strong> Balanced allocation (<strong>4 IPP/Clean + 6 Regulated</strong>) captured upside during the 2023–2025 AI data-center power rally (IPP Top-3 gained <strong>+87.3%</strong> and <strong>+51.5%</strong>) while cushioning the late-2026 AI correction (Regulated Top-6 gained <strong>+8.66%</strong> while IPPs dipped <strong>-1.38%</strong>).</li>
+                    </ul>
+
+                    <h3 class="font-editorial text-2xl text-terminal-text pt-4 border-t border-terminal-border">4. Limitations and Methodological Notes</h3>
+                    <p>In line with the spirit of this diary, several caveats remain open:</p>
+                    <ol class="list-decimal pl-5 space-y-2 text-terminal-text/90">
+                        <li><strong>BIST Banking Full Real-Price Panel Pending:</strong> While 2026/9 banking ratios and key real price anchors (e.g., <code class="font-mono text-xs">ISCTR</code>) were verified, the 9-year historical banking matrix still needs a complete tick/daily SQL price and swap-adjusted panel to match the data integrity of the Energy and Manufacturing studies.</li>
+                        <li><strong>TMS 29 Data Gaps (2023/03 – 2023/09):</strong> In BIST panels, TTM flow items were missing during the inflation accounting transition. Point-in-time carry-forward (<code class="font-mono text-xs">ffill</code>, limit 3) was used for flows while keeping balance-sheet debt/equity current.</li>
+                        <li><strong>Effective Sample Size &amp; Autocorrelation:</strong> Because fundamental metrics use trailing 12-month (TTM) windows, consecutive quarters share 9 months of overlapping data. Portfolio selections remain sticky, meaning the effective independent sample size is smaller than $T = 36$.</li>
+                        <li><strong>Missing Historical Market Cap in BIST:</strong> Unlike the US SEC dataset, historical share counts and daily multiples (<code class="font-mono text-xs">EV/EBITDA</code>, <code class="font-mono text-xs">P/E</code>) prior to May 2026 were unavailable in the BIST license. Thus, the valuation anchor could only be rigorously backtested on the US dataset.</li>
+                        <li><strong>Recent Regime Headwinds:</strong> Even strong factor models suffer macro headwinds. Over the final 3 years (2023–2026), tight monetary policy and high real TRY rates eroded real equity returns across both BIST Manufacturing (<strong>+11.38%</strong> nominal vs. <strong>+168.18%</strong> TÜFE) and Energy.</li>
+                    </ol>
+
+                    <h3 class="font-editorial text-2xl text-terminal-text pt-4 border-t border-terminal-border">5. Next Steps</h3>
+                    <ul class="list-disc pl-5 space-y-1.5 text-terminal-text/90">
+                        <li>Re-run the 9-year <strong>BIST Banking</strong> walk-forward backtest once a verified historical panel (including swap-adjusted NIM) is compiled.</li>
+                        <li>Extend the orthogonal US framework to <strong>US Banking (<code class="font-mono text-xs">KBE / XLF</code>)</strong>, including failed 2023 banks (<strong>SIVB, SBNY, FRC</strong>) as a direct survivorship-bias stress test.</li>
+                        <li>Explore cross-sector <strong>macro regime rotation</strong> (combining Energy, Manufacturing, and Banking under interest-rate regimes).</li>
+                    </ul>
+                `
+            },
             'why-this-site': {
                 category: '§ 01 — GÜNLÜK',
                 date: '2026.12.24',
