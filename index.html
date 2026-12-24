@@ -226,7 +226,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-terminal-border pt-6 gap-y-5 font-mono tabular-nums">
                     <div class="sm:border-r sm:border-terminal-border sm:pr-6">
                         <div class="text-[10px] uppercase tracking-[0.12em] text-terminal-muted mb-1">TOPLAM KAYIT</div>
-                        <div class="text-lg text-terminal-text">00</div>
+                        <div class="text-lg text-terminal-text">01</div>
                     </div>
                     <div class="sm:border-r sm:border-terminal-border sm:px-6">
                         <div class="text-[10px] uppercase tracking-[0.12em] text-terminal-muted mb-1">VAKA ÇALIŞMASI</div>
@@ -263,18 +263,18 @@
                         <div class="col-span-2 text-right">TARİH</div>
                     </div>
 
-                    <!-- Ledger Body (Empty State Row) -->
+                    <!-- Ledger Body -->
                     <div id="home-ledger" class="divide-y divide-terminal-border">
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-4 py-6 items-baseline">
-                            <div class="sm:col-span-1 font-mono text-xs text-terminal-muted tabular-nums">00</div>
+                        <button onclick="openArticle('why-this-site')" class="ledger-row group w-full text-left grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-4 py-5 items-baseline focus:outline-none">
+                            <div class="sm:col-span-1 font-mono text-xs text-terminal-brass tabular-nums">01</div>
                             <div class="sm:col-span-3 font-mono text-[11px] uppercase tracking-wider text-terminal-muted">
-                                <span class="border border-terminal-border px-2 py-0.5 bg-terminal-surface">ARŞİV</span>
+                                <span class="border border-terminal-border px-2 py-0.5 bg-terminal-surface">GÜNLÜK</span>
                             </div>
-                            <div class="sm:col-span-6 text-sm text-terminal-muted">
-                                Henüz yayınlanmış bir yazı veya not bulunmuyor. Yeni kayıtlar eklendikçe bu defterde kronolojik olarak sıralanacak.
+                            <div class="sm:col-span-6 font-editorial text-lg text-terminal-text group-hover:text-terminal-brass transition-colors">
+                                why this site
                             </div>
-                            <div class="sm:col-span-2 font-mono text-xs text-terminal-muted sm:text-right tabular-nums">—</div>
-                        </div>
+                            <div class="sm:col-span-2 font-mono text-xs text-terminal-muted sm:text-right tabular-nums">2026.12.24</div>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -321,7 +321,7 @@
                             </p>
                         </div>
                         <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-terminal-muted pt-4 border-t border-terminal-border">
-                            00 KAYIT
+                            01 KAYIT
                         </div>
                     </button>
 
@@ -415,15 +415,17 @@
                     <div class="col-span-6">BAŞLIK</div>
                     <div class="col-span-2 text-right">TARİH</div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-4 py-6 items-baseline">
-                    <div class="sm:col-span-1 font-mono text-xs text-terminal-muted tabular-nums">00</div>
-                    <div class="sm:col-span-3 font-mono text-[11px] uppercase tracking-wider text-terminal-muted">
-                        <span class="border border-terminal-border px-2 py-0.5 bg-terminal-surface">BOŞ</span>
-                    </div>
-                    <div class="sm:col-span-6 text-sm text-terminal-muted">
-                        Henüz eklenmiş bir günlük notu yok. Kavram notları ve teknik özetler eklendikçe burada yer alacak.
-                    </div>
-                    <div class="sm:col-span-2 font-mono text-xs text-terminal-muted sm:text-right tabular-nums">—</div>
+                <div class="divide-y divide-terminal-border">
+                    <button onclick="openArticle('why-this-site')" class="ledger-row group w-full text-left grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-4 py-5 items-baseline focus:outline-none">
+                        <div class="sm:col-span-1 font-mono text-xs text-terminal-brass tabular-nums">01</div>
+                        <div class="sm:col-span-3 font-mono text-[11px] uppercase tracking-wider text-terminal-muted">
+                            <span class="border border-terminal-border px-2 py-0.5 bg-terminal-surface">GÜNLÜK</span>
+                        </div>
+                        <div class="sm:col-span-6 font-editorial text-lg text-terminal-text group-hover:text-terminal-brass transition-colors">
+                            why this site
+                        </div>
+                        <div class="sm:col-span-2 font-mono text-xs text-terminal-muted sm:text-right tabular-nums">2026.12.24</div>
+                    </button>
                 </div>
             </div>
         </section>
@@ -558,7 +560,25 @@
     <!-- ARTICLE DATA & APPLICATION LOGIC -->
     <script>
         // Structured article content with LaTeX formulas
-        const articles = {};
+        const articles = {
+            'why-this-site': {
+                category: '§ 01 — GÜNLÜK',
+                date: '2026.12.24',
+                title: 'why this site',
+                tags: ['GÜNLÜK', 'ENTRY 01'],
+                content: `
+                    <p>
+                        Hi, everyone. This writing will not give an information about the field, it will be about my journey. From the beginning I want to warn about professionality. This platform is an electronic diary, so there will be a lot of mistake, misinformation, typos or grammar mistakes. However, this shouldn't affect the value of the effort I will give.
+                    </p>
+                    <p>
+                        I will write my experiences, findings, everything about my learning journey or about statistics. I will because I think the process of learning is important to see the milestones I pass. I will upload my analysis even the first ones. After years probably I will be overlooking them but it doesn't matter, these analysis are also some milestones. Up to now, I didn't learn too much thing but I think I have a preview that I can express my opinions about future of this area, or I have some knowledge that I can comment on some data basically. This why I decided to write my thoughts, if I can have some ideas, some comments; why not to save them to the future. This is the main idea behind this project.
+                    </p>
+                    <p>
+                        My only desire is remember that I'm not a professional while reading these writings.
+                    </p>
+                `
+            }
+        };
 
         // Helper to trigger KaTeX rendering safely
         function safeRenderMath(element) {
