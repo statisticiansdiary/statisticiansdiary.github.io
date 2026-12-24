@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -136,7 +136,7 @@
 <body class="bg-terminal-bg text-terminal-text min-h-screen flex flex-col selection:bg-terminal-brass/25 selection:text-terminal-text">
 
     <!-- TOP MASTHEAD / NAVIGATION -->
-    <header class="sticky top-0 z-40 w-full bg-terminal-bg/95 backdrop-blur-sm border-b border-terminal-border">
+    <header class="sticky top-0 z-40 w-full bg-terminal-bg border-b border-terminal-border">
         <div class="max-w-5xl mx-auto px-5 sm:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Brand -->
@@ -536,8 +536,8 @@
     </main>
 
     <!-- READER MODAL (Sharp Editorial Viewer) -->
-    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-terminal-bg/85 backdrop-blur-sm" role="dialog" aria-modal="true">
-        <div class="relative w-full max-w-3xl max-h-[88vh] bg-terminal-bg border border-terminal-border flex flex-col overflow-hidden">
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-terminal-bg/92" role="dialog" aria-modal="true">
+        <div class="relative w-full max-w-3xl max-h-[88vh] bg-terminal-bg border border-terminal-border flex flex-col overflow-hidden" style="contain: layout paint;">
             <!-- Modal Header -->
             <div class="flex items-center justify-between px-6 py-4 border-b border-terminal-border bg-terminal-surface">
                 <span id="modal-category" class="font-mono text-[11px] uppercase tracking-[0.12em] text-terminal-brass"></span>
@@ -546,7 +546,7 @@
                 </button>
             </div>
             <!-- Modal Body -->
-            <div class="px-6 sm:px-10 py-8 overflow-y-auto space-y-6">
+            <div class="px-6 sm:px-10 py-8 overflow-y-auto overscroll-contain space-y-6">
                 <div class="space-y-3 border-b border-terminal-border pb-6">
                     <div id="modal-date" class="font-mono text-xs text-terminal-muted tabular-nums"></div>
                     <h2 id="modal-title" class="font-editorial text-2xl sm:text-4xl font-normal text-terminal-text leading-tight"></h2>
@@ -580,7 +580,7 @@
                 tags: ['SIMULATION', 'BACKTEST', 'BIST', 'US EQUITIES', '36 QUARTERS'],
                 content: `
                     <figure class="border border-terminal-border bg-terminal-surface">
-                        <img src="assets/walk-forward-backtest-9yr.jpg" alt="9-Year Walk-Forward Backtesting: BIST vs. US Markets" class="w-full h-auto block">
+                        <img src="assets/walk-forward-backtest-9yr.jpg" alt="9-Year Walk-Forward Backtesting: BIST vs. US Markets" loading="lazy" decoding="async" class="w-full h-auto block">
                         <figcaption class="px-4 py-2.5 border-t border-terminal-border font-mono text-[10px] uppercase tracking-[0.1em] text-terminal-muted">
                             FIG 01 — 9-YEAR WALK-FORWARD BACKTESTING: BIST VS. US MARKETS (2017–2026)
                         </figcaption>
